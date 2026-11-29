@@ -16,7 +16,7 @@ public class Packet_4 extends NMS {
 		for(Player player: Bukkit.getOnlinePlayers()) {
 			if (stage > 9) stage = 0;
 			try {
-				Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".entity.CraftPlayer");
+				Class<?> c = Class.forName(getCraftBukkitPackage() + ".entity.CraftPlayer");
 				Method m = c.getDeclaredMethod("sendBlockDamage", Location.class, float.class, int.class);
 				m.invoke(c.cast(player), block.getLocation(), (float) stage / 9, rand);
 				c.cast(player);
@@ -32,7 +32,7 @@ public class Packet_4 extends NMS {
 		for(Player player: Bukkit.getOnlinePlayers()) {
 			if (stage > 9) stage = 0;
 			try {
-				Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".entity.CraftPlayer");
+				Class<?> c = Class.forName(getCraftBukkitPackage() + ".entity.CraftPlayer");
 				Method m = c.getDeclaredMethod("sendBlockDamage", Location.class, float.class, int.class);
 				m.invoke(c.cast(player), block.getLocation(), (float) stage / 9, id);
 				c.cast(player);

@@ -85,7 +85,10 @@ public class BukkitVersion {
 		// BukkitVersion
 		chat.sendInfo("Checking Bukkit Version: " + version);
 		if (isSimilarOrAbove(getVersionNumbers(), 1, 17, 0)) {
-			chat.sendInfo("Bukkit Version " + version + " is compatible through NMS!");
+			if (isSimilarOrAbove(getVersionNumbers(), 1, 21, 11))
+				chat.sendWarning("Bukkit Version " + version + " has incomplete NMS support; some features may not work.");
+			else
+				chat.sendInfo("Bukkit Version " + version + " is compatible through NMS!");
 			chat.sendInfo("Using API version " + apiVersion + ".");
 			return true;
 		} else {
