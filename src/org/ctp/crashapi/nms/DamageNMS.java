@@ -61,7 +61,13 @@ public class DamageNMS extends NMS{
 		return 0;
 	}
 
+	@SuppressWarnings("deprecation")
 	public static void updateHealth(LivingEntity entity) {
+		if (isSimilarOrAbove(getVersionNumbers(), 1, 21, 11)) {
+			double health = entity.getHealth();
+			if (health > 0) entity.setHealth(Math.min(health, entity.getMaxHealth()));
+			return;
+		}
 		switch (getVersionNumber()) {
 			case 16:
 				Damage_v1_16_R3.updateHealth(entity);

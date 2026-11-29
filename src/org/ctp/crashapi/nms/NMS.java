@@ -5,6 +5,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
@@ -31,6 +32,10 @@ public class NMS {
 		return CrashAPI.getPlugin().getBukkitVersion().getAPIVersion();
 	}
 
+	public static String getCraftBukkitPackage() {
+		return Bukkit.getServer().getClass().getPackage().getName();
+	}
+
 	public static int[] getVersionNumbers() {
 		return CrashAPI.getPlugin().getBukkitVersion().getVersionNumbers();
 	}
@@ -41,7 +46,7 @@ public class NMS {
 
 	public static net.minecraft.world.level.block.Block getBlock(Block b) {
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".block.CraftBlock");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".block.CraftBlock");
 			Method m = c.getDeclaredMethod("getNMS");
 			Object o = m.invoke(b);
 			if (o instanceof IBlockData) return ((IBlockData) o).b();
@@ -57,7 +62,7 @@ public class NMS {
 
 	public static net.minecraft.world.item.ItemStack asNMSCopy(ItemStack item) {
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".inventory.CraftItemStack");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".inventory.CraftItemStack");
 			Method m = c.getDeclaredMethod("asNMSCopy", ItemStack.class);
 			Object o = m.invoke(c, item);
 			if (o instanceof net.minecraft.world.item.ItemStack) return (net.minecraft.world.item.ItemStack) o;
@@ -69,7 +74,7 @@ public class NMS {
 
 	public static ItemStack asBukkitCopy(net.minecraft.world.item.ItemStack item) {
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".inventory.CraftItemStack");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".inventory.CraftItemStack");
 			Method m = c.getDeclaredMethod("asBukkitCopy", net.minecraft.world.item.ItemStack.class);
 			Object o = m.invoke(c, item);
 			if (o instanceof ItemStack) return (ItemStack) o;
@@ -81,7 +86,7 @@ public class NMS {
 
 	public static Entity getCraftBukkitEntity(org.bukkit.entity.Entity entity) {
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".entity.CraftEntity");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".entity.CraftEntity");
 			Method m = c.getDeclaredMethod("getHandle");
 			Object o = m.invoke(entity);
 			if (o instanceof Entity) return (Entity) o;
@@ -93,7 +98,7 @@ public class NMS {
 
 	public static WorldServer getCraftBukkitWorld(org.bukkit.World world) {
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".CraftWorld");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".CraftWorld");
 			Method m = c.getDeclaredMethod("getHandle");
 			Object o = m.invoke(world);
 			if (o instanceof WorldServer) return (WorldServer) o;
@@ -106,7 +111,7 @@ public class NMS {
 	public static Inventory getInventory(ContainerAnvil container) {
 		// Set the items to the items from the inventory given
 		try {
-			Class<?> c = Class.forName("org.bukkit.craftbukkit." + getVersion() + ".inventory.CraftInventoryView");
+			Class<?> c = Class.forName(getCraftBukkitPackage() + ".inventory.CraftInventoryView");
 			Method m = ContainerAnvil.class.getDeclaredMethod("getBukkitView");
 			Object o = m.invoke(container);
 			Method m2 = c.getDeclaredMethod("getTopInventory");
